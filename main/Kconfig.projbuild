@@ -1,0 +1,13 @@
+menu "Gas meter test"
+
+    choice GAS_LED_TYPE
+        prompt "LED type on GPIO8"
+        default GAS_LED_WS2812
+
+        config GAS_LED_WS2812
+            bool "WS2812 RGB"
+        config GAS_LED_GPIO
+            bool "Regular LED, active low"
+    endchoice
+
+endmenu

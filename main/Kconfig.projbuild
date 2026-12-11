@@ -1,13 +1,20 @@
-menu "Gas meter test"
-
-    choice GAS_LED_TYPE
-        prompt "LED type on GPIO8"
-        default GAS_LED_WS2812
-
-        config GAS_LED_WS2812
-            bool "WS2812 RGB"
-        config GAS_LED_GPIO
-            bool "Regular LED, active low"
-    endchoice
-
+menu "Gas meter"
+config MANAGED_DEVICE_HOSTNAME
+    string "Device hostname"
+    default "gas-meter"
+config MANAGED_DEVICE_AP_SSID
+    string "Recovery AP SSID"
+    default "Gas-Meter-Setup"
+config MANAGED_DEVICE_AP_PASSWORD
+    string "Initial recovery AP password"
+    default "meter1234"
+config MANAGED_DEVICE_ADMIN_USERNAME
+    string "Administrator username"
+    default "admin"
+config MANAGED_DEVICE_BOOTSTRAP_PASSWORD
+    string "Initial administrator password"
+    default "admin"
+config GAS_TEST_GENERATOR
+    bool "Enable synthetic gas pulse generator"
+    default y
 endmenu
